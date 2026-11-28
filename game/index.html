@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Gobble Dash — The Great Thanksgiving Escape</title>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #1a120b; color: #f8fafc;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #wrap { max-width: 1000px; margin: 0 auto; padding: 12px 12px 20px; }
+  #hud { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+    background: #292524; border: 1px solid #57534e; border-radius: 8px;
+    padding: 8px 14px; margin-bottom: 10px; font-size: 15px; }
+  #hud .title { font-weight: 800; letter-spacing: 1px; color: #fbbf24; }
+  #hud .stat b { color: #f8fafc; }
+  #hud .stat .hearts { color: #ef4444; }
+  #alarm-box { display: flex; align-items: center; gap: 8px; flex: 1 1 220px; min-width: 200px; }
+  #alarm-track { flex: 1; height: 14px; background: #44403c; border-radius: 7px; overflow: hidden; }
+  #alarm-fill { display: block; height: 100%; width: 0%; background: #22c55e; transition: width 0.15s linear; }
+  #stamina-box { display: flex; align-items: center; gap: 8px; flex: 1 1 160px; min-width: 150px; }
+  #stamina-track { flex: 1; height: 10px; background: #44403c; border-radius: 5px; overflow: hidden; }
+  #stamina-fill { display: block; height: 100%; width: 100%; background: #38bdf8; }
+  #spotted-badge { visibility: hidden; font-weight: 800; color: #fca5a5; }
+  #spotted-badge.hot { color: #ef4444; animation: blink 0.5s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0.25; } }
+  #game { display: block; width: 100%; height: auto; border: 1px solid #57534e;
+    border-radius: 8px; background: #7a9b4e; touch-action: none; }
+  #help { margin-top: 10px; font-size: 14px; color: #d6d3d1; line-height: 1.5; }
+  #help b { color: #f8fafc; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="hud">
+    <span class="title">GOBBLE DASH</span>
+    <span class="stat">Stage <b id="stage-value">1 / 3 · The Farmyard</b></span>
+    <span id="alarm-box">ALARM
+      <span id="alarm-track"><span id="alarm-fill"></span></span>
+      <b id="alarm-value">0%</b>
+    </span>
+    <span id="spotted-badge">SPOTTED!</span>
+    <span class="stat">Score <b id="score-value">0</b></span>
+    <span class="stat">Lives <b class="hearts" id="lives-value">♥♥♥</b></span>
+    <span class="stat">Corn <b id="corn-value">0 / 7</b></span>
+    <span class="stat">Gobbles <b id="gobble-value">3</b></span>
+    <span class="stat">Distance <b id="distance-value">0 m</b></span>
+    <span id="stamina-box">DASH
+      <span id="stamina-track"><span id="stamina-fill"></span></span>
+    </span>
+  </div>
+  <canvas id="game" aria-label="Gobble Dash: a turkey escaping Thanksgiving dinner. Dodge Farmer Gus, the oven and the carving knife, grab the golden corn and reach the green gate."></canvas>
+  <p id="help"><b>Move:</b> WASD / arrows or click &nbsp;•&nbsp; <b>Sneak:</b> hold Shift (slower, harder to spot) &nbsp;•&nbsp; <b>Dash:</b> Space &nbsp;•&nbsp; <b>Gobble decoy:</b> G — the farmer investigates the sound &nbsp;•&nbsp; <b>Hide:</b> stand in a haystack &nbsp;•&nbsp; <b>Pause:</b> P or Esc. Grab the golden corn to unlock the green gate, then escape!</p>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
